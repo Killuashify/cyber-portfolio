@@ -1,0 +1,159 @@
+// src/assets/styles/main.scss
+
+// 1. ПОДКЛЮЧЕНИЕ МОДУЛЕЙ
+// Используем 'as *', чтобы не писать префикс (например, variables.$color)
+@use "variables" as *;
+@use "animations" as *;
+
+body {
+  margin: 0;
+  overflow-x: hidden;
+  background-color: #050505; // На всякий случай, если тема не подгрузится сразу
+}
+
+// 2. CSS ПЕРЕМЕННЫЕ (для использования в JS/React inline styles)
+:root {
+  --neon-green: #{$neon-green};
+  --neon-blue: #{$neon-blue};
+  --neon-pink: #{$neon-pink};
+  --cyber-black: #{$bg-black};
+  --bg-glass: #{$bg-glass};
+}
+
+// 3. ГЛОБАЛЬНЫЙ СБРОС И БАЗА
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  height: 100%;
+  width: 100%;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  background-color: $bg-black;
+  color: $text-main;
+  font-family: $font-mono; // Твой JetBrains Mono
+  font-size: 16px;
+  line-height: 1.5;
+  overflow-x: hidden; // Скрываем горизонтальный скролл от глитчей
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+
+  // Курсор-прицел для всей страницы
+  cursor: crosshair;
+}
+
+// 4. ВЫДЕЛЕНИЕ ТЕКСТА
+::selection {
+  background: $neon-green;
+  color: #000;
+  text-shadow: none;
+}
+
+// 5. КАСТОМНЫЙ SCROLLBAR (Chrome/Safari/Edge)
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: #000;
+  border-left: 1px solid #222;
+}
+
+::-webkit-scrollbar-thumb {
+  background: $neon-green;
+  border-radius: 0; // Брутализм - только прямые углы
+  border: 2px solid #000; // Отступ внутри
+
+  &:hover {
+    background: $neon-blue;
+  }
+}
+
+// 6. ТИПОГРАФИКА
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  margin: 0 0 1rem 0;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: -0.05em; // Сжатый стиль
+  color: $text-main;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+  transition: color 0.2s ease;
+
+  &:hover {
+    color: $neon-green;
+  }
+}
+
+// 7. ЭФФЕКТЫ ОКРУЖЕНИЯ (VFX)
+
+// Слой 1: Старый монитор (Scanlines)
+body::before {
+  content: " ";
+  display: block;
+  position: fixed;
+  top: 0;
+  left: 0;
+  bottom: 0;
+  right: 0;
+  background: linear-gradient(
+    to bottom,
+    rgba(255, 255, 255, 0),
+    rgba(255, 255, 255, 0) 50%,
+    rgba(0, 0, 0, 0.2) 50%,
+    rgba(0, 0, 0, 0.2)
+  );
+  background-size: 100% 4px; // Размер полос
+  z-index: $z-overlay;
+  pointer-events: none; // Чтобы клики проходили сквозь
+}
+
+// Слой 2: Виньетка (затемнение по углам)
+body::after {
+  content: " ";
+  display: block;
+  position: fixed;
+  top: 0;
+  left: 0;
+  bottom: 0;
+  right: 0;
+  background: radial-gradient(circle, transparent 50%, #000 150%);
+  z-index: $z-overlay;
+  pointer-events: none;
+}
+
+// 8. УТИЛИТАРНЫЕ КЛАССЫ
+
+// Класс для контейнеров, чтобы они были поверх эффектов фона
+.cyber-container {
+  position: relative;
+  z-index: $z-base;
+}
+
+// Эффект неоновой рамки
+.neon-border {
+  border: 1px solid $neon-green;
+  box-shadow: $shadow-green;
+}
+
+// Текст, который выглядит как код
+.code-text {
+  font-family: "Courier New", monospace;
+  color: $neon-blue;
+}

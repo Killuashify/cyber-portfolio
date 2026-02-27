@@ -1,0 +1,56 @@
+// ==============================================
+// 🎨 CYBER PALETTE (SYSTEM COLORS)
+// ==============================================
+
+// Основные цвета
+$neon-green: #ccff00; // Основной акцент (Acid Lime)
+$neon-blue: #00f3ff; // Вторичный акцент (Cyber Cyan)
+$neon-pink: #ff003c; // Цвет ошибок и глитча (Glitch Red)
+
+// Фоны
+$bg-black: #050505; // Глубокий черный (Vanta Black style)
+$bg-dark: #0a0a0a; // Чуть светлее для карточек
+$bg-glass: rgba(10, 10, 10, 0.7); // Полупрозрачный фон
+
+// Текст
+$text-main: #ffffff;
+$text-dim: #888888; // Для неактивных элементов
+
+// ==============================================
+// 🔠 TYPOGRAPHY
+// ==============================================
+
+$font-mono: "JetBrains Mono", "Courier New", monospace;
+$font-sans:
+  "Inter", system-ui, sans-serif; // На всякий случай, если устанешь от моноширины
+
+// ==============================================
+// 📐 LAYOUT & SHAPES
+// ==============================================
+
+$border-radius: 0px; // BRUTALISM: Никаких скруглений!
+$border-width: 1px;
+
+// Сетка (совпадает с MUI Breakpoints для удобства)
+$bp-mobile: 600px;
+$bp-tablet: 900px;
+$bp-desktop: 1200px;
+
+// ==============================================
+// 🔮 EFFECTS
+// ==============================================
+
+// Тени (Neon Glow)
+$shadow-green: 0 0 10px rgba(204, 255, 0, 0.5);
+$shadow-blue: 0 0 10px rgba(0, 243, 255, 0.5);
+
+// Слои (Z-Index)
+$z-back: -1;
+$z-base: 1;
+$z-overlay: 100;
+$z-modal: 1000;
+$z-noise: 9999; // Шум всегда сверху
+
+// Скорость анимаций
+$trans-fast: 0.1s cubic-bezier(0.4, 0, 0.2, 1);
+$trans-norm: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
